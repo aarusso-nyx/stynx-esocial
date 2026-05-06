@@ -1,0 +1,32 @@
+{
+  "version": "v1",
+  "family": "request",
+  "request-id": "req-request-S-2190",
+  "correlation-id": "corr-S-2190",
+  "idempotency-key": "esocial:v1:request:tenant-a:QUALIFICATION:S-2190:source-event-S-2190:source-entity-S-2190:-:-:sha256%3A85e1efa937666e966b74edd1e2b13888a3b3ebd291b5c8de3fd503cb34019ba1:-:-",
+  "created_at": "2026-05-05T12:00:00.000Z",
+  "tenant_id": "tenant-a",
+  "environment": "QUALIFICATION",
+  "event_class": "S-2190",
+  "source": {
+    "source_event_id": "source-event-S-2190",
+    "source_entity_id": "source-entity-S-2190",
+    "employee_id": "employee-1",
+    "source_system": "SGP"
+  },
+  "kind": "submit",
+  "payload_hash": "sha256:85e1efa937666e966b74edd1e2b13888a3b3ebd291b5c8de3fd503cb34019ba1",
+  "attempt": 1,
+  "max-attempts": 3,
+  "reply-to": "sgp.esocial.submit.response",
+  "dead-letter-topic": "sgp.esocial.dlq",
+  "payload": {
+    "eventClass": "S-2190",
+    "tenantId": "tenant-a",
+    "sourceEventId": "source-event-S-2190",
+    "sourceEntityId": "source-entity-S-2190",
+    "environment": "qualification",
+    "round1Pending": true,
+    "deferredReason": "builder_not_promoted_in_round0"
+  }
+}

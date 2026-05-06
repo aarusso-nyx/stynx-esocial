@@ -1,0 +1,71 @@
+[
+  {
+    "id": "cpf",
+    "description": "Brazilian individual taxpayer registry number (CPF). 11-digit personal identifier.",
+    "sensitivity": "high",
+    "fieldPatterns": ["cpf"],
+    "valuePattern": "\\b\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}\\b|(?<!\\d)\\d{11}(?!\\d)",
+    "maskTemplate": "###.###.###-XX"
+  },
+  {
+    "id": "cnpj",
+    "description": "Brazilian company taxpayer registry number (CNPJ). 14-digit corporate identifier.",
+    "sensitivity": "high",
+    "fieldPatterns": ["cnpj"],
+    "valuePattern": "\\b\\d{2}\\.\\d{3}\\.\\d{3}\\/\\d{4}-\\d{2}\\b|(?<!\\d)\\d{14}(?!\\d)",
+    "maskTemplate": "##.***.***/****-XX"
+  },
+  {
+    "id": "salary",
+    "description": "Remuneration and payroll values including salary, wages, gross pay, and rubrics.",
+    "sensitivity": "high",
+    "fieldPatterns": [
+      "salary",
+      "salario",
+      "salário",
+      "remuneration",
+      "remuneracao",
+      "remuneração",
+      "wage",
+      "basepay",
+      "grosspay"
+    ],
+    "maskTemplate": "[REDACTED_SALARY]"
+  },
+  {
+    "id": "xml_payload",
+    "description": "Raw XML payloads including eSocial XML, SOAP envelopes, and signed payloads.",
+    "sensitivity": "high",
+    "fieldPatterns": [
+      "rawresponsexml",
+      "responsexml",
+      "xml",
+      "signedpayload",
+      "soaprequest",
+      "soapresponse"
+    ],
+    "valuePattern": "<\\?xml|<eSocial\\b|<Envelope\\b|<[^>]+>[\\s\\S]*<\\/[^>]+>",
+    "maskTemplate": "[REDACTED_XML_PAYLOAD]"
+  },
+  {
+    "id": "certificate_material",
+    "description": "Certificate bytes and private key material including PEM, PFX, and P12 files.",
+    "sensitivity": "high",
+    "fieldPatterns": [
+      "privatekey",
+      "certificatepem",
+      "publickeypem",
+      "pfx",
+      "p12",
+      "secretmaterial"
+    ],
+    "maskTemplate": "[REDACTED_CERTIFICATE_MATERIAL]"
+  },
+  {
+    "id": "certificate_fingerprint",
+    "description": "Certificate fingerprint hash values. Last 8 characters are retained for traceability.",
+    "sensitivity": "medium",
+    "fieldPatterns": ["certificatefingerprint", "fingerprint"],
+    "maskTemplate": "********{last8}"
+  }
+]

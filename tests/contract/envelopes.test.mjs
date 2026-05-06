@@ -29,8 +29,10 @@ const expectedEventClasses = [
   'S-1202',
   'S-1207',
   'S-1210',
+  'S-1280',
   'S-1298',
   'S-1299',
+  'S-2190',
   'S-2200',
   'S-2205',
   'S-2206',
@@ -91,7 +93,7 @@ test('contract taxonomy exports the full event, status, and error surface', () =
   const index = readFileSync(join(root, 'packages/contracts/src/index.ts'), 'utf8');
 
   assert.deepEqual([...ESOCIAL_RELAY_EVENT_CLASSES], expectedEventClasses);
-  assert.equal(ESOCIAL_RELAY_EVENT_CLASSES.length, 40);
+  assert.equal(ESOCIAL_RELAY_EVENT_CLASSES.length, 42);
   assert.deepEqual([...ESOCIAL_STATUSES], expectedStatuses);
   assert.equal(ESOCIAL_STATUSES.length, 12);
   assert.deepEqual([...ESOCIAL_ERROR_CATEGORIES], expectedErrorCategories);
@@ -121,7 +123,7 @@ test('versioned envelope fixtures cover every event class and family', () => {
     ),
   );
 
-  assert.equal(fixtures.length, 280);
+  assert.equal(fixtures.length, 294);
 
   for (const fixture of fixtures) {
     assertBaseEnvelope(fixture);

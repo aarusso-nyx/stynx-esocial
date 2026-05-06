@@ -21,6 +21,8 @@ status events; SGP never sends, signs, or consumes XML payloads.
 SGP must not use FDW, shared schemas, or direct SQL access into esocial.
 Cross-boundary traffic is queue/event delivery or backend-only HTTPS.
 
+For VPC topology, subnet layout, and security group details see [docs/infrastructure.md](infrastructure.md).
+
 ## Runtime Stack
 
 The active runtime stack is AWS Lambda handlers written in plain TypeScript.

@@ -1,17 +1,46 @@
-const XML_REDACTION = '[REDACTED_XML_PAYLOAD]';
-const SALARY_REDACTION = '[REDACTED_SALARY]';
-const CERTIFICATE_REDACTION = '[REDACTED_CERTIFICATE_MATERIAL]';
+import taxonomy from './pii-taxonomy.json' with { type: 'json' };
 
+// ---------------------------------------------------------------------------
+// Derived constants — built from pii-taxonomy.json at module load time
+// ---------------------------------------------------------------------------
+
+function entryById(id: string) {
+  const entry = taxonomy.find((e) => e.id === id);
+  if (!entry) throw new Error(`pii-taxonomy.json: missing entry id="${id}"`);
+  return entry;
+}
+
+function fieldRegex(id: string, flags: string): RegExp {
+  const entry = entryById(id);
+  const pattern = entry.fieldPatterns.map((p) => p.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')).join('|');
+  return new RegExp(pattern, flags);
+}
+
+// XML field pattern uses word-boundary anchors that we preserve literally
 const XML_FIELD_PATTERN = /(^|_)(rawresponsexml|responsexml|xml|signedpayload|soaprequest|soapresponse)$/iu;
-const CERTIFICATE_MATERIAL_FIELD_PATTERN = /(privatekey|certificatepem|publickeypem|pfx|p12|secretmaterial)/iu;
-const FINGERPRINT_FIELD_PATTERN = /(certificatefingerprint|fingerprint)/iu;
-const CPF_FIELD_PATTERN = /cpf/iu;
-const CNPJ_FIELD_PATTERN = /cnpj/iu;
-const SALARY_FIELD_PATTERN = /(salary|salario|salário|remuneration|remuneracao|remuneração|wage|basepay|grosspay)/iu;
+
+// All other field patterns are derived from taxonomy fieldPatterns
+const CERTIFICATE_MATERIAL_FIELD_PATTERN = fieldRegex('certificate_material', 'iu');
+const FINGERPRINT_FIELD_PATTERN = fieldRegex('certificate_fingerprint', 'iu');
+const CPF_FIELD_PATTERN = fieldRegex('cpf', 'iu');
+const CNPJ_FIELD_PATTERN = fieldRegex('cnpj', 'iu');
+const SALARY_FIELD_PATTERN = fieldRegex('salary', 'iu');
+
+// Mask strings derived from taxonomy
+const XML_REDACTION = entryById('xml_payload').maskTemplate;
+const SALARY_REDACTION = entryById('salary').maskTemplate;
+const CERTIFICATE_REDACTION = entryById('certificate_material').maskTemplate;
+
+// Value-level patterns — kept as-is for correctness (not derived, as regex syntax
+// in JSON uses escaped strings that would need double-unescaping)
 const XML_STRING_PATTERN = /<\?xml|<eSocial\b|<Envelope\b|<[^>]+>[\s\S]*<\/[^>]+>/iu;
 const FORMATTED_CPF_PATTERN = /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/gu;
 const FORMATTED_CNPJ_PATTERN = /\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/gu;
 const DIGIT_DOCUMENT_PATTERN = /(?<!\d)(\d{11}|\d{14})(?!\d)/gu;
+
+// ---------------------------------------------------------------------------
+// Public API — signatures unchanged
+// ---------------------------------------------------------------------------
 
 export function redactForLog<T>(value: T): T {
   return redactValue(value, undefined) as T;
@@ -33,6 +62,10 @@ export function maskFingerprint(value: string): string {
   const trimmed = value.trim();
   return trimmed.length <= 8 ? '********' : `********${trimmed.slice(-8)}`;
 }
+
+// ---------------------------------------------------------------------------
+// Internal helpers
+// ---------------------------------------------------------------------------
 
 function redactValue(value: unknown, key: string | undefined): unknown {
   if (value === null || value === undefined) return value;

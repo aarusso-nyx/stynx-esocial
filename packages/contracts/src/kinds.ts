@@ -33,11 +33,13 @@ export const ESOCIAL_PERIODIC_EVENT_CLASSES = [
   'S-1202',
   'S-1207',
   'S-1210',
+  'S-1280',
   'S-1298',
   'S-1299',
 ] as const;
 
 export const ESOCIAL_WORKER_EVENT_CLASSES = [
+  'S-2190',
   'S-2200',
   'S-2205',
   'S-2206',

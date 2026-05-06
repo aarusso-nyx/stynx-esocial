@@ -1,0 +1,29 @@
+# Default owner for all paths not matched below.
+* @aarusso-nyx
+
+# Public contract surface — exported types and SDK; any change requires review.
+packages/contracts/ @aarusso-nyx
+packages/sdk/ @aarusso-nyx
+
+# Domain logic — XML builders, operations, transport, observability, PKI.
+packages/domain/ @aarusso-nyx
+packages/pki-pades/ @aarusso-nyx
+
+# Service handlers.
+services/submission/ @aarusso-nyx
+services/retorno/ @aarusso-nyx
+services/certificado/ @aarusso-nyx
+services/lgpd/ @aarusso-nyx
+services/retention-sweeper/ @aarusso-nyx
+services/http-gateway/ @aarusso-nyx
+services/shared/ @aarusso-nyx
+
+# Infrastructure — CDK stack, migrations, config.
+infra/ @aarusso-nyx
+
+# Documentation — architecture, ADRs, compliance, operations, events.
+docs/ @aarusso-nyx
+AGENTS.md @aarusso-nyx
+
+# CI/CD — workflows, dependabot.
+.github/ @aarusso-nyx

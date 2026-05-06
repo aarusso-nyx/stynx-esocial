@@ -74,6 +74,7 @@ read payroll, HR, eSocial state, or SGP database tables.
 | S-1202 | RPPS remuneration | `builders/s1202/builder.ts` | Promoted in Round 1 Batch 2 | `templates/golden/builders/s1202-rpps-workers.golden.xml` |
 | S-1207 | RPPS benefit payment | `builders/s1207/builder.ts` | Promoted in Round 1 Batch 2 | `templates/golden/builders/s1207-rpps-benefit.golden.xml` |
 | S-1210 | Labor income payment | `builders/s1210/builder.ts` | Promoted in Round 1 Batch 2 | `templates/golden/builders/s1210-confirmed-payments.golden.xml` |
+| S-1280 | Complementary information for periodic events | `builders/s1280/builder.ts` | Promoted in Round 8 E3 | `templates/golden/builders/s1280.golden.xml` |
 | S-1298 | Reopening periodic events | `builders/s1298/builder.ts` | Promoted in Round 1 Batch 2 | `templates/golden/builders/s1298.golden.xml` |
 | S-1299 | Periodic closure | `builders/s1299/builder.ts` | Promoted in Round 0 Wave B | `templates/golden/builders/s1299.golden.xml` |
 
@@ -103,6 +104,7 @@ Event-specific DTO fields:
 | S-1202 | `workers[]` | `payrollRunId`, `payrollRunStatus=GENERATED`; each RPPS worker carries `employeeId`, `registration`, `cpf`, `categoryCode`, and `rubrics[]` with `rubricCode`, `kind`, and `amount`; optional `rubricTableId`, `quantity`, `establishmentRegistrationNumber`, `ideDmDev`, `eventId`. |
 | S-1207 | `benefits[]` | `payrollRunId`, `payrollRunStatus=GENERATED`; each benefit carries `employeeId`, `beneficiaryCpf`, `benefitSourceKind`, opaque S-2410 `benefitSourceId`, `benefitNumber`, `activeBenefitCount=1`, and `rubrics[]`; optional `establishmentRegistrationNumber`, `ideDmDev`, `eventId`. |
 | S-1210 | `payments[]` | `paymentBatchId`, `paymentBatchStatus=PAID`, `confirmedTotal`; each payment carries `employeeId`, `cpf`, `amount`, `paymentDate`, and accepted remuneration `receiptReference`; optional `payrollRunId`, `ideDmDev`, `eventId`. |
+| S-1280 | Complementary info | `tenantId`, `sourceEventId`, `employerCnpj`, `competence`; optional `substPatr` (indSubstPatr + percRedContrib), `substPatrOpPort[]` (codLotacao), `ativConcom` (fatorMes + fator13), `percTransf11096`. |
 | S-1298 | Reopening closure evidence | `acceptedClosureReceipt`, `acceptedClosureAt`; optional `sourceEntityId`, `eventId`. The builder fails before XML if the accepted S-1299 receipt is absent. |
 | S-1299 | Closure acceptance summary | `pendingPeriodicEvents[]`, `acceptedEventCounts.remuneration`, `acceptedEventCounts.payments`; `pendingPeriodicEvents` must be empty before XML is built; optional `sourceEntityId`, `eventId`. |
 
@@ -114,6 +116,7 @@ Event-specific DTO fields:
 | S-1202 | `eSocial` | `evtRmnRPPS` | `http://www.esocial.gov.br/schema/evt/evtRmnRPPS/v_S_01_03_00` | `packages/domain/src/xml/xsd/bundle/evtRmnRPPS.xsd` | S-1000, S-1005, S-1010 | None |
 | S-1207 | `eSocial` | `evtBenPrRP` | `http://www.esocial.gov.br/schema/evt/evtBenPrRP/v_S_01_03_00` | `packages/domain/src/xml/xsd/bundle/evtBenPrRP.xsd` | S-1000, S-1010 | S-2410 |
 | S-1210 | `eSocial` | `evtPgtos` | `http://www.esocial.gov.br/schema/evt/evtPgtos/v_S_01_03_00` | `packages/domain/src/xml/xsd/bundle/evtPgtos.xsd` | S-1000 | S-1200, S-1202, S-1207 |
+| S-1280 | `eSocial` | `evtInfoComplPer` | `http://www.esocial.gov.br/schema/evt/evtInfoComplPer/v_S_01_03_00` | `packages/domain/src/xml/xsd/bundle/evtInfoComplPer.xsd` | S-1000 | None |
 | S-1298 | `eSocial` | `evtReabreEvPer` | `http://www.esocial.gov.br/schema/evt/evtReabreEvPer/v_S_01_03_00` | `packages/domain/src/xml/xsd/bundle/evtReabreEvPer.xsd` | S-1000 | S-1299 |
 | S-1299 | `eSocial` | `evtFechaEvPer` | `http://www.esocial.gov.br/schema/evt/evtFechaEvPer/v_S_01_03_00` | `packages/domain/src/xml/xsd/bundle/evtFechaEvPer.xsd` | S-1000 | S-1200, S-1202, S-1207, S-1210 |
 
@@ -127,6 +130,7 @@ receipt references.
 
 | Event | Purpose | Production implementation | Status | XML example |
 | --- | --- | --- | --- | --- |
+| S-2190 | Preliminary worker registration (pre-admission) | `builders/s2190/builder.ts` | Promoted in Round 8 E1 | `templates/golden/builders/s2190.golden.xml` |
 | S-2200 | Worker admission/initial registration | `builders/s2200/builder.ts` | Promoted in Round 0 Wave B | `templates/golden/builders/s2200.golden.xml` |
 | S-2205 | Worker cadastral change | `builders/s2205/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2205.golden.xml` |
 | S-2206 | Worker contract change | `builders/s2206/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2206-promotion.golden.xml` |
@@ -195,6 +199,48 @@ contract before real SGP cutover.
 | S-5011 | Employer contribution totalizer | `packages/domain/src/returns/parsers.ts` | `templates/golden/returns/s5011-totalizer.golden.xml` |
 | S-5012 | IRRF consolidation totalizer | `packages/domain/src/returns/parsers.ts` | `templates/golden/returns/s5012-totalizer.golden.xml` |
 | S-5013 | FGTS totalizer | `packages/domain/src/returns/parsers.ts` | `templates/golden/returns/s5013-totalizer.golden.xml` |
+
+## Discovery-Phase and Roadmap Events
+
+Events listed here are not yet promoted. Their status, customer impact, and
+implementation path are tracked in [docs/backlog.md](backlog.md) (items BL-08
+through BL-17). Use `npm run dev:family -- <event>` to scaffold stubs.
+
+### Leiaute-Blocked Table Events
+
+Blocked on upstream XSD decisions; golden XML stubs exist under
+`docs/templates/golden/builders/` for reference only.
+
+| Event | Purpose | Blocker |
+| --- | --- | --- |
+| S-1030 | Tabela de cargos | No active `evtTabCargo.xsd` binding in the retained XSD bundle for S-1.3. |
+| S-1040 | Tabela de funções | No active `evtTabFuncao.xsd` binding in the retained XSD bundle for S-1.3. |
+| S-1060 | Tabela de ambientes de trabalho | Active golden uses legacy `evtTabAmbiente/v02_05_00`; no current-layout XSD binding available. |
+
+### Discovery-Phase Events
+
+Awaiting DTO definition, XSD analysis, and builder scaffolding. Ordered by
+customer impact.
+
+| Event | Purpose | Priority | Backlog item |
+| --- | --- | --- | --- |
+| S-2250 | Aviso prévio (notice of termination) — XSD-blocked in Round 8 E1: `evtAvPrv.xsd` absent from S-1.3 bundle | Blocked | BL-09 |
+| S-2260 | Convocação de trabalhador intermitente — XSD-blocked in Round 8 E2 — evtConvocacao.xsd absent from S-1.3 bundle | Blocked | BL-10 |
+| S-3500 | Exclusão de eventos não-periódicos — Closed — Not applicable (S-3000 covers all event exclusions in S-1.3) | Closed | BL-11 |
+| S-1280 | Informações complementares aos eventos periódicos — Promoted in Round 8 E3 | Closed | BL-12 |
+| S-1295 | Totalização para pagamento de débitos trabalhistas — XSD-blocked in Round 8 E3 — XSD absent from S-1.3 bundle (see `docs/work/round-8/decisions/S-1295-xsd-blocked.md`) | Blocked | BL-13 |
+| S-5003 | Informações de FGTS por trabalhador — XSD-blocked in Round 8 E4 — S-5003 return event not found in S-1.3 bundle | Blocked | BL-14 |
+
+### Out-of-Scope Events
+
+The following events are present in the 2024+ eSocial layouts but are not
+planned for this service bus in the current product roadmap. They will be
+re-evaluated when DCTFWeb integration is scoped.
+
+| Event | Purpose | Notes |
+| --- | --- | --- |
+| S-5501 | Totalização de contribuições por estabelecimento (DCTFWeb) | 2024+ layout only; depends on DCTFWeb integration scope. |
+| S-5503 | Totalização substitutiva (DCTFWeb) | 2024+ layout only; same dependency. |
 
 ## Template Custody
 

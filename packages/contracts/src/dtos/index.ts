@@ -6,3 +6,5 @@ export * from './worker.js';
 export * from './benefits-process-exclusion.js';
 export * from './round1-pending.js';
 export * from './validators.js';
+export type * from './s1280.js';
+export type * from './s2190.js';

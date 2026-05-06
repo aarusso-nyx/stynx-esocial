@@ -43,10 +43,16 @@
       "$ref": "./dto-s1210.schema.json"
     },
     {
+      "$ref": "./dto-s1280.schema.json"
+    },
+    {
       "$ref": "./dto-s1298.schema.json"
     },
     {
       "$ref": "./dto-s1299.schema.json"
+    },
+    {
+      "$ref": "./dto-s2190.schema.json"
     },
     {
       "$ref": "./dto-s2200.schema.json"

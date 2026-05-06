@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eSocial xmlns="http://www.esocial.gov.br/schema/evt/evtAdmPrelim/v_S_01_03_00">
+  <evtAdmPrelim Id="ID0400233003522339413076531278840932">
+    <ideEvento><indRetif>1</indRetif><tpAmb>2</tpAmb><procEmi>1</procEmi><verProc>SGP-0.0.1</verProc></ideEvento>
+    <ideEmpregador><tpInsc>1</tpInsc><nrInsc>12345678</nrInsc></ideEmpregador>
+    <infoRegPrelim>
+      <cpfTrab>12345678901</cpfTrab>
+      <dtNascto>1990-05-15</dtNascto>
+      <dtAdm>2026-01-15</dtAdm>
+      <matricula>MAT-2190-001</matricula>
+      <codCateg>101</codCateg>
+    </infoRegPrelim>
+  </evtAdmPrelim>
+</eSocial>

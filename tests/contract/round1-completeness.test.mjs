@@ -8,6 +8,8 @@ import { ESOCIAL_RELAY_EVENT_CLASSES } from '../../packages/contracts/dist/index
 const root = new URL('../..', import.meta.url).pathname;
 const blockedTableEvents = new Set(['S-1030', 'S-1040', 'S-1060']);
 const returnEvents = new Set(['S-5001', 'S-5002', 'S-5011', 'S-5012', 'S-5013']);
+// Scaffolded with NotImplemented builder stubs; promotion pending E1.
+const pendingBuilderEvents = new Set(['S-1280', 'S-2190']);
 
 const activeGoldenByEvent = {
   'S-1000': ['s1000.golden.xml'],
@@ -108,6 +110,15 @@ function collectCompletenessGaps(options = {}) {
       requireContains(gaps, eventClass, 'consumer-doc', consumersDoc, eventClass);
       requireContains(gaps, eventClass, 'migration-doc', migrationDoc, eventClass);
       requireMissingDirectory(gaps, eventClass, 'blocked-active-builder', `packages/domain/src/builders/${slug}`);
+      continue;
+    }
+
+    if (pendingBuilderEvents.has(eventClass)) {
+      // NotImplemented stub: schema + example must be marked round1Pending,
+      // builder stub must exist. No golden files or integration pipeline required yet.
+      requireContains(gaps, eventClass, 'pending-schema-marker', schema, 'round1Pending');
+      requireContains(gaps, eventClass, 'pending-example-marker', example, 'round1Pending');
+      requireFile(gaps, eventClass, 'active-builder', `packages/domain/src/builders/${slug}/builder.ts`, fileExists);
       continue;
     }
 

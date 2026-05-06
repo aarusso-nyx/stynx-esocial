@@ -3,9 +3,9 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
-const lineThreshold = numberFromEnv('ESOCIAL_COVERAGE_LINE_THRESHOLD', 70);
+const lineThreshold = numberFromEnv('ESOCIAL_COVERAGE_LINE_THRESHOLD', 90);
 const functionThreshold = numberFromEnv('ESOCIAL_COVERAGE_FUNCTION_THRESHOLD', lineThreshold);
-const branchThreshold = numberFromEnv('ESOCIAL_COVERAGE_BRANCH_THRESHOLD', 70);
+const branchThreshold = numberFromEnv('ESOCIAL_COVERAGE_BRANCH_THRESHOLD', 90);
 const strictTarget = {
   line: numberFromEnv('ESOCIAL_COVERAGE_STRICT_LINE_TARGET', 95),
   branch: numberFromEnv('ESOCIAL_COVERAGE_STRICT_BRANCH_TARGET', 90),
@@ -24,9 +24,25 @@ const COVERAGE_TESTS = [
   'tests/xml/*.test.mjs',
 ];
 
+// Infrastructure files that require live database / HTTP connections cannot be
+// covered by the unit/contract/handler test suite. They are excluded from the
+// coverage threshold so their 0-10% line coverage does not drag down the
+// aggregate numbers for the domain logic we *can* test.
+const COVERAGE_EXCLUDE = [
+  '**/postgres-submission-repository.js',
+  '**/postgres-return-repository.js',
+  '**/soap-transport.js',
+  '**/transport-publishers.js',
+];
+
 const result = spawnSync(
   process.execPath,
-  ['--test', '--experimental-test-coverage', ...COVERAGE_TESTS],
+  [
+    '--test',
+    '--experimental-test-coverage',
+    ...COVERAGE_EXCLUDE.map((pattern) => `--test-coverage-exclude=${pattern}`),
+    ...COVERAGE_TESTS,
+  ],
   {
     encoding: 'utf8',
     maxBuffer: 32 * 1024 * 1024,

@@ -1,16 +1,23 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
 import {
   InMemoryXsdValidationFailureSink,
   PROMOTED_TABLE_EVENT_CLASSES,
   XsdValidationError,
+  buildS1280,
+  buildS2190,
   buildTableEvent,
   signValidatedPromotedTableXml,
   validateAndCapturePromotedTableXml,
   validatePromotedTableXml,
 } from '../../packages/domain/dist/index.js';
+
+const root = new URL('../..', import.meta.url).pathname;
 
 const now = new Date('2026-05-05T12:00:00.000Z');
 const tenantId = '00000000-0000-4000-8000-000000000601';
@@ -260,3 +267,104 @@ function localCertificate() {
     validUntil: '2027-01-01T00:00:00.000Z',
   };
 }
+
+// ──────────────────────────────────────────────────────────────────────────────
+// S-2190 XSD validation — Round 8 E1
+// ──────────────────────────────────────────────────────────────────────────────
+
+const S2190_GOLDEN_DTO = {
+  eventClass: 'S-2190',
+  tenantId: 'tenant-test-01',
+  sourceEventId: 'src-prelim-001',
+  employerCnpj: '12345678000195',
+  cpf: '12345678901',
+  birthDate: '1990-05-15',
+  admissionDate: '2026-01-15',
+  matricula: 'MAT-2190-001',
+  categoryCode: '101',
+  jobTitle: 'Analista de Sistemas',
+};
+
+const SIGNATURE_STUB = [
+  '<ds:Signature xmlns:ds="http://www.w3.org/2000/09/xmldsig#">',
+  '<ds:SignedInfo>',
+  '<ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>',
+  '<ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>',
+  '<ds:Reference URI="#ID0000000000000000000000000000000000">',
+  '<ds:Transforms>',
+  '<ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>',
+  '<ds:Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>',
+  '</ds:Transforms>',
+  '<ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"/>',
+  '<ds:DigestValue>AA==</ds:DigestValue>',
+  '</ds:Reference>',
+  '</ds:SignedInfo>',
+  '<ds:SignatureValue>AA==</ds:SignatureValue>',
+  '<ds:KeyInfo>',
+  '<ds:X509Data>',
+  '<ds:X509Certificate>AA==</ds:X509Certificate>',
+  '</ds:X509Data>',
+  '</ds:KeyInfo>',
+  '</ds:Signature>',
+].join('');
+
+function withSignatureStub(xml) {
+  if (/<(?:\w+:)?Signature\b/u.test(xml)) return xml;
+  return xml.replace(/<\/eSocial>\s*$/u, `${SIGNATURE_STUB}</eSocial>\n`);
+}
+
+test('S-2190 builder output validates against evtAdmPrelim.xsd with no schema violations', () => {
+  const built = buildS2190(S2190_GOLDEN_DTO);
+  const xsdPath = resolve(root, 'packages/domain/src/xml/xsd/bundle/evtAdmPrelim.xsd');
+  const candidate = withSignatureStub(built.xml);
+
+  const xmllint = spawnSync(
+    'xmllint',
+    ['--noout', '--nonet', '--schema', xsdPath, '-'],
+    {
+      encoding: 'utf8',
+      input: candidate,
+      stdio: ['pipe', 'pipe', 'pipe'],
+    },
+  );
+
+  assert.equal(
+    xmllint.status,
+    0,
+    `S-2190 XSD validation failed:\n${xmllint.stderr}`,
+  );
+});
+
+// ──────────────────────────────────────────────────────────────────────────────
+// S-1280 XSD validation — Round 8 E3
+// ──────────────────────────────────────────────────────────────────────────────
+
+const S1280_GOLDEN_DTO = {
+  eventClass: 'S-1280',
+  tenantId: 'tenant-test-01',
+  sourceEventId: 'src-compl-001',
+  employerCnpj: '12345678000195',
+  competence: '2026-01',
+};
+
+test('S-1280 builder output validates against evtInfoComplPer.xsd with no schema violations', () => {
+  const built = buildS1280(S1280_GOLDEN_DTO);
+  const xsdPath = resolve(root, 'packages/domain/src/xml/xsd/bundle/evtInfoComplPer.xsd');
+  const candidate = withSignatureStub(built.xml);
+
+  const xmllint = spawnSync(
+    'xmllint',
+    ['--noout', '--nonet', '--schema', xsdPath, '-'],
+    {
+      encoding: 'utf8',
+      input: candidate,
+      stdio: ['pipe', 'pipe', 'pipe'],
+    },
+  );
+
+  assert.equal(
+    xmllint.status,
+    0,
+    `S-1280 XSD validation failed:\n${xmllint.stderr}`,
+  );
+});

@@ -4,6 +4,7 @@ export {
   type BuilderMetadata,
   type BuiltXml,
 } from './common.js';
+export { S1280_METADATA, buildS1280 } from './s1280/builder.js';
 export { S1000_METADATA, buildS1000 } from './s1000/builder.js';
 export { buildS1005 } from './s1005/builder.js';
 export { S1010_METADATA, buildS1010 } from './s1010/builder.js';
@@ -20,6 +21,7 @@ export {
 export { buildS1210 } from './s1210/builder.js';
 export { buildS1298 } from './s1298/builder.js';
 export { S1299_METADATA, buildS1299 } from './s1299/builder.js';
+export { S2190_METADATA, buildS2190 } from './s2190/builder.js';
 export { S2200_METADATA, buildS2200 } from './s2200/builder.js';
 export { buildS2205 } from './s2205/builder.js';
 export { buildS2206 } from './s2206/builder.js';

@@ -108,6 +108,8 @@ grants or IAM action wildcards in generated role policies. Event-family kinds
 such as `tabelas`, `trabalhador`, `folha`, `fechamento`, and `exclusao` are
 contract classification values, not separate Lambda services.
 
+See [docs/infrastructure.md](infrastructure.md) for a human-readable topology diagram and security-group matrix.
+
 ## CI And Branch Protection
 
 GitHub workflow definitions:
@@ -126,11 +128,10 @@ GitHub and must include:
 | `unit` | `npm ci`, `npm run build`, `npm run lint`, `npm test`, `npm run coverage`, `npm audit --omit=dev --audit-level=high`, `npm run sbom`. |
 | `integration` | `npm run migrate:dev`, `npm run test:db`, `npm run test:integration`, `npm run integration:localstack`, `npm run templates:check`, `npm run cdk:synth:qualification`, `npm run cdk:synth:restricted-production`, `node scripts/assert-cdk-iam-scoped.mjs`. |
 
-`npm run coverage` uses `scripts/coverage-check.mjs` as the single Batch-0
-coverage authority. It runs the active `node --test` suite with built-in
-coverage, parses the final `all files` summary, and fails below 70 % line or
-function coverage. Branch coverage is reported in the same summary and remains
-a hardening target.
+`npm run coverage` uses `scripts/coverage-check.mjs` as the coverage authority.
+It runs the active `node --test` suite with built-in coverage, parses the final
+`all files` summary, and fails below **90 %** line or function coverage. Branch
+coverage is reported in the same summary and remains a hardening target.
 
 Repository policy also requires signed commits for protected branches. The
 release workflow publishes `@esocial/contracts` only with `NODE_AUTH_TOKEN`
@@ -213,6 +214,30 @@ an `esocial_totalizer` row. Unknown regulatory response codes are terminal
 
 ## Retry, DLQ, And Replay
 
+```mermaid
+stateDiagram-v2
+  [*] --> ingress : DTO received
+  ingress --> idempotency_check
+  idempotency_check --> build : key unseen
+  idempotency_check --> accepted : duplicate (idempotent return)
+  build --> xsd_validate
+  xsd_validate --> sign
+  sign --> submit
+  submit --> accepted : gov.br accepts
+  submit --> retry_scheduled : retryable failure + budget remaining
+  submit --> dlq : terminal failure or budget exhausted
+  retry_scheduled --> circuit_gate : delay elapsed
+  circuit_gate --> submit : gate open (defer=false)
+  circuit_gate --> retry_scheduled : gate closed (defer=true)
+  dlq --> replay_requested : operator replays (eligible=true)
+  dlq --> dlq_permanent : replay_hint.eligible=false
+  replay_requested --> submit : new envelope published
+  accepted --> [*]
+  dlq_permanent --> [*]
+```
+
+Source of truth: packages/domain/src/operations/retry.ts
+
 The implemented retry API lives in `packages/domain/src/operations/` and is
 exported from `@esocial/domain`.
 
@@ -234,8 +259,47 @@ Retry budget by classification:
 | `idempotency` | 0 |
 | `totalizer_parse` | 0 |
 
-Retry scheduling uses `decideRetry()` with exponential backoff, deterministic
-jitter, and the policy above. Persist the returned retry decision through
+### Backoff Formula
+
+`decideRetry()` (in `packages/domain/src/operations/retry.ts`) uses
+exponential backoff with deterministic jitter. The seed for jitter is
+`"${classification}:${attempt}"` unless the caller supplies an explicit
+`jitterSeed`.
+
+```
+exponent      = max(0, attempt − 1)
+rawDelay      = min(maxDelayMs, baseDelayMs × multiplier^exponent)
+centeredJitter = sha256(seed)[0:12] ÷ 0xffffffffffff × 2 − 1   ∈ [−1, +1]
+delayMs       = max(0, round(rawDelay × (1 + centeredJitter × jitterRatio)))
+```
+
+Default policy (`DEFAULT_RETRY_POLICY`):
+
+| Parameter | Value | Meaning |
+| --- | --- | --- |
+| `baseDelayMs` | 60 000 ms (1 min) | Floor delay on the first retry. |
+| `maxDelayMs` | 900 000 ms (15 min) | Hard ceiling after exponential growth. |
+| `multiplier` | 2 | Exponential base per additional attempt. |
+| `jitterRatio` | 0.20 | ±20 % randomisation window. |
+
+Resulting delay schedule for `transport` and `timeout` classifications (budget
+= 5 retries; attempt is the count before the current failure):
+
+| Attempt → retry # | Raw delay | Min (−20 %) | Max (+20 %) |
+| --- | --- | --- | --- |
+| 0 → 1st retry | 60 s | 48 s | 72 s |
+| 1 → 2nd retry | 60 s | 48 s | 72 s |
+| 2 → 3rd retry | 120 s | 96 s | 144 s |
+| 3 → 4th retry | 240 s | 192 s | 288 s |
+| 4 → 5th retry | 480 s | 384 s | 576 s |
+| 5 (budget exhausted) | — | DLQ | DLQ |
+
+The first two retries share the same raw delay because the exponent formula is
+`max(0, attempt − 1)`, which is zero for both attempt=0 and attempt=1.
+
+After budget exhaustion the decision flips to `action: 'dlq'`. Persist the
+terminal payload with `buildTerminalDlqPayload()` and
+`buildDlqItemPersistenceCommand()`. Persist the retry decision through
 `buildRetryScheduleCommand()` into `esocial.event_retry_schedule`.
 
 DLQ triage API:
@@ -253,6 +317,23 @@ const messages = listDlqMessages(dlqPayloads, {
 Terminal DLQ payloads are built with `buildTerminalDlqPayload()`. They contain
 the original envelope, last classification, attempt history, hashes, and a
 replay hint. The helper is covered by `tests/integration/retry/`.
+
+```mermaid
+stateDiagram-v2
+  [*] --> dlq_open : budget exhausted or terminal failure
+  dlq_open --> eligibility_check : operator calls listDlqMessages()
+  eligibility_check --> schema_guard : replay_hint.eligible=true
+  eligibility_check --> dlq_permanent : replay_hint.eligible=false
+  schema_guard --> idempotency_guard : assertReplayCompatible() passes
+  schema_guard --> replay_rejected : schema/envelope incompatible
+  idempotency_guard --> submit_queue : no clash OR force=true
+  idempotency_guard --> replay_rejected : idempotency clash, no force
+  submit_queue --> [*] : new envelope in request queue
+  replay_rejected --> [*]
+  dlq_permanent --> [*]
+```
+
+Source of truth: packages/domain/src/operations/replay.ts
 
 Replay API:
 
@@ -448,8 +529,8 @@ Round 4 adds:
 - `npm run bench:smoke` and `npm run bench` for builder, idempotency, parser,
   XSD, signing, and SOAP-stub latency budgets.
 
-The active coverage gate remains configurable and records the measured gap to
-the Round 4 95 percent target under `docs/release/1.1.0/coverage/summary.json`.
+The active coverage gate is set at 90 % (line and function coverage). The
+measured gap to target is recorded in `docs/release/1.1.0/coverage/summary.json`.
 
 ## LGPD DSR and Retention
 

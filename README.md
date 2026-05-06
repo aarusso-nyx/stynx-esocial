@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/aarusso-nyx/stynx-esocial/actions/workflows/ci.yml/badge.svg)](https://github.com/aarusso-nyx/stynx-esocial/actions/workflows/ci.yml)
 [![contracts](https://img.shields.io/badge/%40esocial%2Fcontracts-1.1.0--rc.0-blue)](packages/contracts/CHANGELOG.md)
-[![coverage](https://img.shields.io/badge/coverage-70%25%20active%20gate%20%7C%2095%25%20target-blue)](docs/release/1.1.0/coverage/summary.json)
+[![coverage](https://img.shields.io/badge/coverage-90%25%20gate-blue)](docs/release/1.1.0/coverage/summary.json)
 [![license](https://img.shields.io/badge/license-private-lightgrey)](package.json)
 
 Standalone eSocial service bus runtime for SGP and future backend producers. It
@@ -47,8 +47,10 @@ calls real eSocial endpoints.
 | Benefits/process/exclusion | S-2400, S-2405, S-2410, S-2416, S-2418, S-2420, S-2501, S-3000 | none |
 | Returns | S-5001, S-5002, S-5011, S-5012, S-5013 | none |
 
-Active coverage is 35 event/return classes. Three table classes remain
-leiaute-blocked until their XSD decisions close.
+Active coverage is 37 event/return classes. Three table classes remain
+leiaute-blocked until their XSD decisions close. Discovery-phase and roadmap
+events are tracked in [docs/events.md](docs/events.md) and
+[docs/backlog.md](docs/backlog.md).
 
 ## Main Commands
 
