@@ -9,7 +9,7 @@ SGP integrates only through the versioned contracts in `@esocial/contracts`.
 Install the contract package from the restricted npm registry:
 
 ```bash
-npm install @esocial/contracts@1.1.0-rc.0
+npm install @esocial/contracts@1.0.0
 ```
 
 Use only exported types, constants, schemas, and examples. Do not import eSocial
@@ -18,14 +18,14 @@ service internals, SQL files, handlers, or domain modules into SGP.
 ## Request DTOs
 
 For every active event class listed in `docs/events.md`, SGP sends a v1 request
-envelope to `sgp.esocial.submit.request`. Round 1 Batch 5 makes the promoted
-DTO path active for every unblocked family from S-1000 through S-3000, plus the
-S-50xx return parser/status surface. `S-1030`, `S-1040`, and `S-1060` remain
-typed owner-blocked table DTOs with `round1Pending: true`; SGP must not enqueue
-them as active regulatory work until their leiaute/XSD decisions close.
-S-50xx schemas are not SGP source DTOs; they document the internal `retorno`
-envelope shape for official totalizer XML that eSocial parses and republishes
-as status/totalizer updates.
+envelope to `sgp.esocial.submit.request`. The promoted DTO path is active for
+every unblocked family from S-1000 through S-3000, plus the S-50xx return
+parser/status surface. `S-1030`, `S-1040`, and `S-1060` remain typed
+owner-blocked table DTOs with pending-stub markers; SGP must not enqueue them
+as active regulatory work until their leiaute/XSD decisions close. S-50xx
+schemas are not SGP source DTOs; they document the internal `retorno` envelope
+shape for official totalizer XML that eSocial parses and republishes as
+status/totalizer updates.
 
 Required SGP-sourced fields:
 
@@ -147,10 +147,10 @@ Operator-driven:
 
 ## Cutover Steps
 
-1. Deploy `@esocial/contracts@1.1.0-rc.0` into SGP backend code for shadow
-   validation only. Promote to final `1.1.0` after SGP accepts the breaking
-   idempotency/version requirement and the three blocked table events are
-   resolved or retired.
+1. Deploy `@esocial/contracts@1.0.0` into SGP backend code for shadow
+   validation. Subsequent minor/major upgrades follow the cadence documented in
+   `docs/roadmap.md`; the three owner-blocked table events ship behind their
+   pending-stub markers until resolved or retired.
 2. Map each existing SGP eSocial domain action to one request-envelope builder.
 3. Start writing `public.esocial_events` as a local projection before enqueueing.
 4. Publish qualification traffic to `sgp.esocial.submit.request`.
@@ -184,7 +184,7 @@ deterministic qualification fixtures and sandbox adapters are allowed.
 
 ## SDK And Codemod
 
-Round 3 adds the local-safe `@esocial/sdk` scaffold under `packages/sdk`.
+The local-safe `@esocial/sdk` scaffold lives under `packages/sdk`.
 SGP callers use `EsocialClient.submit(dto, opts)` with branded tenant and
 correlation identifiers from `@esocial/contracts`; the SDK builds the v1 request
 envelope and idempotency key before handing it to a pluggable transport.

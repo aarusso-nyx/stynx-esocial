@@ -1,11 +1,10 @@
 # Operations
 
-This document describes the implemented Round 1 Batch 6 operating surface. The
-runtime uses local PostgreSQL, local queue/event harnesses, deterministic SOAP
-stubs, sandbox certificate material in tests, CDK synthesis, and generated
-CloudFormation review templates. Real eSocial endpoints, real certificates, and
-restricted-production evidence are deferred to Round 2 under explicit owner
-authorization.
+This document describes the operating surface. The runtime uses local
+PostgreSQL, local queue/event harnesses, deterministic SOAP stubs, sandbox
+certificate material in tests, CDK synthesis, and generated CloudFormation
+review templates. Real eSocial endpoints, real certificates, and
+restricted-production evidence are deferred under explicit owner authorization.
 
 ## Local PostgreSQL
 
@@ -155,7 +154,7 @@ AWS services.
 
 ## Return Reconciliation
 
-Phase 7 exposes reconciliation through database views, not an HTTP API. Operators
+Reconciliation is exposed through database views, not an HTTP API. Operators
 and SGP integration tests should use read-only SQL against the eSocial service
 database; SGP still consumes bus status updates and does not query these views in
 normal operation.
@@ -493,7 +492,7 @@ ORDER BY occurred_at;
 
 ## Local Dev Stack
 
-Round 4 adds a local stack wrapper:
+The local stack wrapper:
 
 ```bash
 npm run dev:up
@@ -519,7 +518,7 @@ the promotion work starts in the established package boundaries.
 
 ## Test Surface
 
-Round 4 adds:
+Test surface highlights:
 
 - `npm run test:property` for deterministic fast-check properties covering
   idempotency, builder invariants, totalizer parsing, retry stability, and
@@ -530,11 +529,12 @@ Round 4 adds:
   XSD, signing, and SOAP-stub latency budgets.
 
 The active coverage gate is set at 90 % (line and function coverage). The
-measured gap to target is recorded in `docs/release/1.1.0/coverage/summary.json`.
+measured coverage summary is recorded in
+`docs/release/1.1.0/coverage/summary.json`.
 
 ## LGPD DSR and Retention
 
-Round 6 adds local runtime services for privacy operations:
+Local runtime services for privacy operations:
 
 ```bash
 npm run build
@@ -584,8 +584,8 @@ sweeper run before it evaluates the batch.
 
 Decision-bearing changes to `tsconfig*`, migrations, CDK, public contracts, or
 service handlers require either an ADR link or a `Decision-Free: true` PR label.
-Round 4 ships the check in soft mode through `.github/workflows/adr-check.yml`;
-the next hardening round can flip warnings to failures after socialization.
+The check runs in soft mode through `.github/workflows/adr-check.yml` and can be
+flipped to a failing gate after socialization.
 
 ## Drift Audit
 

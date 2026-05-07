@@ -52,22 +52,24 @@ type(scope): subject
 
 **Allowed types:** `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `ci`, `perf`
 
-**Allowed scopes** (non-exhaustive): `round-N`, `s-<code>`, `contracts`, `domain`, `pki`, `sdk`, `infra`, `ops`, `lgpd`, `ci`, `deps`
+**Allowed scopes** (non-exhaustive): `s-<code>`, `contracts`, `domain`, `pki`, `sdk`, `infra`, `ops`, `lgpd`, `ci`, `deps`, `docs`
 
 CI validates the commit range of every PR (`--from base.sha --to head.sha`). Existing history on protected branches is **not** rewritten.
 
-### Historical → Conventional Commits mapping
+Per-PR change history is recorded in git via Conventional Commits.
+Consumer-facing changes to `@esocial/contracts` are also captured in
+`packages/contracts/CHANGELOG.md` per Keep a Changelog. The repo does not
+maintain a duplicate top-level changelog.
 
-| Historical style | Conventional Commits equivalent |
-| --- | --- |
-| `Implement round N batch M <desc>` | `feat(round-N): batch M <desc>` |
-| `Promote round N batch M <events>` | `feat(round-N): promote batch M <events>` |
-| `chore: execute round N closure tasks` | `chore(round-N): execute closure tasks` |
-| `Plan round N <desc>` | `chore(round-N): plan <desc>` |
-| `Fix XSD namespace …` | `fix(domain): XSD namespace …` |
-| `Update operations.md …` | `docs(ops): …` |
-| `Add S-2190 builder` | `feat(s-2190): add builder` |
-| `Close round N batch M evidence` | `chore(round-N): close batch M evidence` |
+### Examples
+
+```
+feat(s-2190): add builder
+fix(domain): XSD namespace mismatch on S-2299
+docs(ops): document retry budget table
+chore(deps): bump @commitlint/cli to ^19.5
+ci(lint): enforce --max-warnings=0
+```
 
 ## ADR Requirement
 

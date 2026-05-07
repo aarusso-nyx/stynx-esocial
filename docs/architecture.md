@@ -4,8 +4,8 @@ esocial is the isolated eSocial product boundary. It receives normalized
 typed DTO envelopes from SGP, builds and validates XML, signs payloads through
 the certificate boundary, submits batches to the eSocial national environment,
 parses returns and totalizers, and publishes status/audit updates back to SGP.
-This resolves the Round 0 A1 architecture decision: SGP sends DTOs and receives
-status events; SGP never sends, signs, or consumes XML payloads.
+SGP sends DTOs and receives status events; SGP never sends, signs, or consumes
+XML payloads.
 
 ## Boundary
 
@@ -25,19 +25,17 @@ For VPC topology, subnet layout, and security group details see [docs/infrastruc
 
 ## Runtime Stack
 
-The active runtime stack is AWS Lambda handlers written in plain TypeScript.
-This is the lighter standalone path for the current MQ-handler surface:
+The runtime stack is AWS Lambda handlers written in plain TypeScript:
 queue-triggered functions, explicit package boundaries, and no Nest runtime in
-active production code. Round 2 moved the retained XSD bundle into
-`packages/domain/src/xml/xsd/bundle/`; active production code and XSD metadata
-no longer depend on `packages/domain/src/sgp-lifted/`.
+active production code. The retained XSD bundle lives at
+`packages/domain/src/xml/xsd/bundle/`.
 
-Round 1 Batch 6 trims the Lambda surface to the services with distinct runtime
+The Lambda surface is scoped to four services with distinct runtime
 responsibilities: `submission`, `retorno`, `certificado`, and `http-gateway`.
-The previous family-named handlers (`tabelas`, `trabalhador`, `folha`,
-`fechamento`, and `exclusao`) were deleted because they only returned
-placeholder data and had no separate queue, authorization profile, retry model,
-or operational runbook. Event-family routing now remains inside the active
+Event-family routing is internal to those services rather than expressed as
+separate handlers per family — family-level dispatchers had no separate queue,
+authorization profile, retry model, or operational runbook to justify their
+weight. Event-family routing now remains inside the active
 submission pipeline, where the typed DTO contract, idempotency check, XML
 builder dispatch, status publication, and observability fields are tested once
 for every event class.
@@ -100,11 +98,19 @@ rejected by role grants and append-only triggers.
 
 ## Production-Grade Gaps
 
-The active repository now has executable service wiring, deterministic
-integration/e2e tests against sandbox adapters, certificate-custody boundaries,
+The repository has executable service wiring, deterministic integration and
+end-to-end tests against sandbox adapters, certificate-custody boundaries,
 deployment synthesis evidence, observability, DLQ/retry runbooks, and blocked
-artifact lifecycle checks. Remaining production gaps are explicit owner-blocked
-items: real certificates, real restricted-production endpoint calls, package
-publication authorization, and production-like DR/multi-region drills. These
-are routed through `docs/release/1.1.0/blocked-artifacts.json` and the Round 6
-/ Round 7 plans.
+artifact lifecycle checks. Remaining production gaps are explicit
+owner-blocked items: real certificates, real restricted-production endpoint
+calls, package publication authorization, and production-like DR/multi-region
+drills. Long-horizon items are tracked in [docs/roadmap.md](roadmap.md);
+release gating evidence lives under `docs/release/`.
+
+## Architecture Decision Records
+
+Historical rationale for irreversible decisions is recorded under
+[`docs/adrs/`](adrs/). The decisions are accepted and load-bearing in code;
+the ADR text explains *why this and not the alternative considered at the
+time*. Current architecture is described in this document; ADRs are
+reference, not required reading.

@@ -110,17 +110,17 @@ Active DTOs are implemented for:
 | `S-1299` | Periodic closure | `tenantId`, `sourceEventId`, `employerCnpj`, `competence`, `payrollRunId`, accepted/pending event summary |
 | `S-2200` | Admission/initial worker registration | `tenantId`, `sourceEventId`, `employerCnpj`, `employeeId`, `cpf`, `admissionDate`, registration/contract fields |
 
-The only SGP source event classes that still carry `Round1Pending` DTO stubs are
-`S-1030`, `S-1040`, and `S-1060`. Stub payloads carry
-`round1Pending: true` and a blocker-specific `deferredReason` because the
-current S-1.3 leiaute/XSD decision is unresolved. Their blockers are tracked in
-`docs/work/round-1/leiaute-blockers.md`; producers must not send them as active
-work until that document is closed and the package moves past RC.
+The only SGP source event classes that still carry pending DTO stubs are
+`S-1030`, `S-1040`, and `S-1060`. Stub payloads carry a blocker-specific
+`deferredReason` because the current S-1.3 leiaute/XSD decision is unresolved.
+Their blockers are documented in the "Blocked and Not-Applicable Events"
+section of `docs/events.md`; producers must not send them as active work until
+those decisions close.
 
 The S-50xx classes are active return-parser/status classes, not SGP source DTO
-families. Their request examples use `kind: "retorno"` and retain
-`round1Pending` payload markers so SGP does not mistake official totalizer
-returns for producer-owned source events.
+families. Their request examples use `kind: "retorno"` and retain pending
+payload markers so SGP does not mistake official totalizer returns for
+producer-owned source events.
 
 DTO-level `environment`, when present, is one of `qualification`,
 `restricted_production`, or `production`. Envelope environment values remain the
@@ -262,9 +262,9 @@ The same payload hash for the same tenant/source/event/environment/family must
 not create duplicate regulatory submissions unless a deliberate replay,
 rectification, or exclusion operation changes the marker fields.
 
-Phase 3 must enforce the same key shape in the `esocial` database with a unique
-constraint or equivalent idempotency ledger. Phase 2 deliberately defines only
-the public contract and deterministic key builder.
+The v1.0 envelope schema enforces the key shape in the public contract through
+the deterministic key builder; the `esocial` database enforces uniqueness via
+the idempotency ledger.
 
 ## Status Semantics
 
@@ -360,17 +360,17 @@ Compatibility matrix:
 | Change | Contract version | Package semver | SGP action |
 | --- | --- | --- | --- |
 | Optional response/status field | `v1` | minor | Consume when useful; old consumers keep working. |
-| New DTO replacing a `Round1Pending` stub | `v1` | minor or RC until owner acceptance | Upgrade `@esocial/contracts`, emit the promoted DTO branch. |
+| New DTO replacing a pending stub | `v1` | minor | Upgrade `@esocial/contracts`, emit the promoted DTO branch. |
 | New required field in an existing DTO/envelope | `v2` | major | Run overlap: SGP emits v1 until it is upgraded to v2. |
 | Removed/renamed field or discriminator | `v2` | major | Migrate producer and consumer together during the overlap window. |
 | Status or error taxonomy change | `v2` unless purely additive | major for breaking, minor for additive | Update SGP mappings and contract tests before cutover. |
 
 ## Package Artifacts
 
-The SGP-facing package for this closure is `@esocial/contracts@1.1.0-rc.0`.
-Final `1.1.0` publication is blocked until SGP accepts the breaking
-idempotency/version coordination plan and `S-1030`, `S-1040`, and `S-1060`
-leave owner-blocked status or are explicitly retired.
+The SGP-facing package for v1.0 is `@esocial/contracts@1.0.0`. Subsequent
+minor/major releases are coordinated through `docs/roadmap.md`; the three
+owner-blocked table classes (`S-1030`, `S-1040`, `S-1060`) ship behind the
+pending-stub markers documented above until their leiaute decisions close.
 
 Published contents:
 

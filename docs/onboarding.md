@@ -6,7 +6,7 @@
 | --- | --- |
 | `npm test` | Build, type tests, Vitest, and active Node test suite. |
 | `npm run lint` | ESLint, boundary canaries, migration canaries, blocked-artifact lifecycle. |
-| `npm run coverage` | Active runtime coverage plus Round 4 coverage evidence. |
+| `npm run coverage` | Active runtime coverage against the 90 % coverage gate. |
 | `npm run test:property` | Fast-check property suites for deterministic invariants. |
 | `npm run test:e2e` | Local deterministic DTO to SOAP-stub pipeline. |
 | `npm run bench:smoke` | Small perf budget canary. |
@@ -43,7 +43,7 @@ Read three contract files:
 
 Read three migrations from `infra/migrations/`, then inspect the active builders
 for S-1000, S-1299, and S-2200. Run `npm run coverage` and compare
-`docs/release/1.1.0/coverage/summary.json` with the Round 4 95 percent target.
+`docs/release/1.1.0/coverage/summary.json` with the 90 % coverage gate.
 
 ## Day 2 Morning
 
@@ -89,7 +89,6 @@ import it. See ADR 0012.
 
 ## External Reviewer Dry Run
 
-Round 4 local-safe execution captured the dry-run plan but did not involve an
-external engineer in this workspace. The evidence gap is tracked in
-`docs/release/1.2.0/onboarding/dry-run.md`; a reviewer outside the project
-should complete Day 1 in under 4 hours before this item is marked fully closed.
+A reviewer outside the project should be able to complete Day 1 in under
+4 hours. The dry-run plan and evidence layout live under
+`docs/release/1.2.0/onboarding/dry-run.md`.

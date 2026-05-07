@@ -14,15 +14,15 @@ workers, and do not import or query SGP code. Shared table XML helpers live in
 
 | Event | Purpose | Production implementation | Status | XML example |
 | --- | --- | --- | --- | --- |
-| S-1000 | Employer/contributor information | `builders/s1000/builder.ts` | Promoted in Round 0 Wave B | `templates/golden/builders/s1000.golden.xml` |
-| S-1005 | Establishment/workplace table | `builders/s1005/builder.ts` | Promoted in Round 1 Batch 1 | `templates/golden/builders/s1005.golden.xml` |
-| S-1010 | Rubric table | `builders/s1010/builder.ts` | Promoted in Round 0 Wave B | `templates/golden/builders/s1010.golden.xml` |
-| S-1020 | Tax lotation table | `builders/s1020/builder.ts` | Promoted in Round 1 Batch 1 | `templates/golden/builders/s1020.golden.xml` |
+| S-1000 | Employer/contributor information | `builders/s1000/builder.ts` | Active | `templates/golden/builders/s1000.golden.xml` |
+| S-1005 | Establishment/workplace table | `builders/s1005/builder.ts` | Active | `templates/golden/builders/s1005.golden.xml` |
+| S-1010 | Rubric table | `builders/s1010/builder.ts` | Active | `templates/golden/builders/s1010.golden.xml` |
+| S-1020 | Tax lotation table | `builders/s1020/builder.ts` | Active | `templates/golden/builders/s1020.golden.xml` |
 | S-1030 | Job/cargo table | Not promoted | Deferred: no active S-1.3 `evtTabCargo.xsd` binding is present in the retained XSD bundle | `templates/golden/builders/s1030.golden.xml` |
 | S-1040 | Function table | Not promoted | Deferred: no active S-1.3 `evtTabFuncao.xsd` binding is present in the retained XSD bundle | `templates/golden/builders/s1040.golden.xml` |
-| S-1050 | Work schedule table | `builders/s1050/builder.ts` | Promoted in Round 1 Batch 1 | `templates/golden/builders/s1050.golden.xml` |
+| S-1050 | Work schedule table | `builders/s1050/builder.ts` | Active | `templates/golden/builders/s1050.golden.xml` |
 | S-1060 | Work environment table | Not promoted | Deferred: available golden uses legacy `evtTabAmbiente/v02_05_00`, and no active current-layout XSD binding is present | `templates/golden/builders/s1060.golden.xml` |
-| S-1070 | Administrative/judicial process table | `builders/s1070/builder.ts` | Promoted in Round 1 Batch 1 | `templates/golden/builders/s1070.golden.xml` |
+| S-1070 | Administrative/judicial process table | `builders/s1070/builder.ts` | Active | `templates/golden/builders/s1070.golden.xml` |
 
 ### Promoted Table DTOs
 
@@ -70,13 +70,13 @@ read payroll, HR, eSocial state, or SGP database tables.
 
 | Event | Purpose | Production implementation | Status | XML example |
 | --- | --- | --- | --- | --- |
-| S-1200 | Worker remuneration | `builders/s1200/builder.ts` | Promoted in Round 0 Wave B | `templates/golden/builders/s1200-three-workers.golden.xml` |
-| S-1202 | RPPS remuneration | `builders/s1202/builder.ts` | Promoted in Round 1 Batch 2 | `templates/golden/builders/s1202-rpps-workers.golden.xml` |
-| S-1207 | RPPS benefit payment | `builders/s1207/builder.ts` | Promoted in Round 1 Batch 2 | `templates/golden/builders/s1207-rpps-benefit.golden.xml` |
-| S-1210 | Labor income payment | `builders/s1210/builder.ts` | Promoted in Round 1 Batch 2 | `templates/golden/builders/s1210-confirmed-payments.golden.xml` |
-| S-1280 | Complementary information for periodic events | `builders/s1280/builder.ts` | Promoted in Round 8 E3 | `templates/golden/builders/s1280.golden.xml` |
-| S-1298 | Reopening periodic events | `builders/s1298/builder.ts` | Promoted in Round 1 Batch 2 | `templates/golden/builders/s1298.golden.xml` |
-| S-1299 | Periodic closure | `builders/s1299/builder.ts` | Promoted in Round 0 Wave B | `templates/golden/builders/s1299.golden.xml` |
+| S-1200 | Worker remuneration | `builders/s1200/builder.ts` | Active | `templates/golden/builders/s1200-three-workers.golden.xml` |
+| S-1202 | RPPS remuneration | `builders/s1202/builder.ts` | Active | `templates/golden/builders/s1202-rpps-workers.golden.xml` |
+| S-1207 | RPPS benefit payment | `builders/s1207/builder.ts` | Active | `templates/golden/builders/s1207-rpps-benefit.golden.xml` |
+| S-1210 | Labor income payment | `builders/s1210/builder.ts` | Active | `templates/golden/builders/s1210-confirmed-payments.golden.xml` |
+| S-1280 | Complementary information for periodic events | `builders/s1280/builder.ts` | Active | `templates/golden/builders/s1280.golden.xml` |
+| S-1298 | Reopening periodic events | `builders/s1298/builder.ts` | Active | `templates/golden/builders/s1298.golden.xml` |
+| S-1299 | Periodic closure | `builders/s1299/builder.ts` | Active | `templates/golden/builders/s1299.golden.xml` |
 
 No preferred periodic payroll event is deferred in this batch.
 
@@ -94,7 +94,7 @@ Common DTO fields for every promoted periodic event:
 | `operation` | No | Currently `original`; rectification/exclusion DTOs remain separate contract work. |
 | `environment` | No | eSocial environment code; defaults to `2` for qualification/sandbox. |
 | `processEmitter` | No | eSocial `procEmi`; defaults to `1`. |
-| `processVersion` | No | eSocial `verProc`; defaults to the lifted golden value `SGP-0.0.1` until Phase 10 product-version finalization. |
+| `processVersion` | No | eSocial `verProc`; defaults to the lifted golden value `SGP-0.0.1` pending product-version finalization. |
 
 Event-specific DTO fields:
 
@@ -130,30 +130,30 @@ receipt references.
 
 | Event | Purpose | Production implementation | Status | XML example |
 | --- | --- | --- | --- | --- |
-| S-2190 | Preliminary worker registration (pre-admission) | `builders/s2190/builder.ts` | Promoted in Round 8 E1 | `templates/golden/builders/s2190.golden.xml` |
-| S-2200 | Worker admission/initial registration | `builders/s2200/builder.ts` | Promoted in Round 0 Wave B | `templates/golden/builders/s2200.golden.xml` |
-| S-2205 | Worker cadastral change | `builders/s2205/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2205.golden.xml` |
-| S-2206 | Worker contract change | `builders/s2206/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2206-promotion.golden.xml` |
-| S-2210 | Work accident communication | `builders/s2210/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2210-inicial.golden.xml` |
-| S-2220 | Occupational health monitoring | `builders/s2220/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2220-periodico.golden.xml` |
-| S-2230 | Temporary leave/absence | `builders/s2230/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2230-medical-leave.golden.xml` |
-| S-2240 | Workplace risk exposure | `builders/s2240/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2240-noise-start.golden.xml` |
-| S-2298 | Reintegration | `builders/s2298/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2298.golden.xml` |
-| S-2299 | Termination | `builders/s2299/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2299-with-notice.golden.xml` |
-| S-2300 | TS-V start | `builders/s2300/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2300-estagiario.golden.xml` |
-| S-2306 | TS-V contract change | `builders/s2306/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2306.golden.xml` |
-| S-2399 | TS-V termination | `builders/s2399/builder.ts` | Promoted in Round 1 Batch 3 | `templates/golden/builders/s2399-estagiario.golden.xml` |
+| S-2190 | Preliminary worker registration (pre-admission) | `builders/s2190/builder.ts` | Active | `templates/golden/builders/s2190.golden.xml` |
+| S-2200 | Worker admission/initial registration | `builders/s2200/builder.ts` | Active | `templates/golden/builders/s2200.golden.xml` |
+| S-2205 | Worker cadastral change | `builders/s2205/builder.ts` | Active | `templates/golden/builders/s2205.golden.xml` |
+| S-2206 | Worker contract change | `builders/s2206/builder.ts` | Active | `templates/golden/builders/s2206-promotion.golden.xml` |
+| S-2210 | Work accident communication | `builders/s2210/builder.ts` | Active | `templates/golden/builders/s2210-inicial.golden.xml` |
+| S-2220 | Occupational health monitoring | `builders/s2220/builder.ts` | Active | `templates/golden/builders/s2220-periodico.golden.xml` |
+| S-2230 | Temporary leave/absence | `builders/s2230/builder.ts` | Active | `templates/golden/builders/s2230-medical-leave.golden.xml` |
+| S-2240 | Workplace risk exposure | `builders/s2240/builder.ts` | Active | `templates/golden/builders/s2240-noise-start.golden.xml` |
+| S-2298 | Reintegration | `builders/s2298/builder.ts` | Active | `templates/golden/builders/s2298.golden.xml` |
+| S-2299 | Termination | `builders/s2299/builder.ts` | Active | `templates/golden/builders/s2299-with-notice.golden.xml` |
+| S-2300 | TS-V start | `builders/s2300/builder.ts` | Active | `templates/golden/builders/s2300-estagiario.golden.xml` |
+| S-2306 | TS-V contract change | `builders/s2306/builder.ts` | Active | `templates/golden/builders/s2306.golden.xml` |
+| S-2399 | TS-V termination | `builders/s2399/builder.ts` | Active | `templates/golden/builders/s2399-estagiario.golden.xml` |
 
 Additional golden variants are retained for S-2210 reopening/death, S-2220 exam
 types, S-2230 vacation, S-2240 start/change/end, S-2298 reintegration variants,
 S-2299 notice variants, S-2300 category variants, S-2306 alteration variants,
 and S-2399 category variants.
 
-### Round 0 Wave B DTO and Metadata References
+### DTO and Metadata References
 
-The Round 0 active builders use the A3 DTO names below. They intentionally keep
+The active builders use the A3 DTO names below. They intentionally keep
 SGP identifiers opaque and produce unsigned XML; XSD validation, signing, SOAP
-submission, and status persistence are owned by the adjacent Wave B workers.
+submission, and status persistence are owned by the adjacent workers.
 
 | Event | DTO type | Active builder | Event element | XSD binding | Dependencies |
 | --- | --- | --- | --- | --- | --- |
@@ -174,8 +174,8 @@ submission, and status persistence are owned by the adjacent Wave B workers.
 Known A3 DTO follow-ups for S-2200: the DTO lacks explicit address/contact,
 sex, marital status, education level, nationality, worker dependents'
 `depIRRF`, and cargo-name fields. The active builder currently uses deterministic
-Round 0 defaults where the fixture needs those XML nodes; A3 should widen the
-contract before real SGP cutover.
+defaults where the fixture needs those XML nodes; A3 should widen the contract
+before real SGP cutover.
 
 ## Public-Benefit and RPPS Events
 
@@ -200,38 +200,26 @@ contract before real SGP cutover.
 | S-5012 | IRRF consolidation totalizer | `packages/domain/src/returns/parsers.ts` | `templates/golden/returns/s5012-totalizer.golden.xml` |
 | S-5013 | FGTS totalizer | `packages/domain/src/returns/parsers.ts` | `templates/golden/returns/s5013-totalizer.golden.xml` |
 
-## Discovery-Phase and Roadmap Events
+## Blocked and Not-Applicable Events
 
-Events listed here are not yet promoted. Their status, customer impact, and
-implementation path are tracked in [docs/backlog.md](backlog.md) (items BL-08
-through BL-17). Use `npm run dev:family -- <event>` to scaffold stubs.
+These event codes were evaluated against the eSocial S-1.3 layout and either
+have no XSD binding in the official bundle (blocked pending upstream layout
+publication) or are subsumed by another event in the current layout (closed
+as not-applicable). When the upstream layout adds a missing binding, the
+blocked rows transition to active in a future contract release.
 
-### Leiaute-Blocked Table Events
-
-Blocked on upstream XSD decisions; golden XML stubs exist under
-`docs/templates/golden/builders/` for reference only.
-
-| Event | Purpose | Blocker |
+| Event | Status | Rationale |
 | --- | --- | --- |
-| S-1030 | Tabela de cargos | No active `evtTabCargo.xsd` binding in the retained XSD bundle for S-1.3. |
-| S-1040 | Tabela de funções | No active `evtTabFuncao.xsd` binding in the retained XSD bundle for S-1.3. |
-| S-1060 | Tabela de ambientes de trabalho | Active golden uses legacy `evtTabAmbiente/v02_05_00`; no current-layout XSD binding available. |
+| S-1030 | Blocked — leiaute | Tabela de cargos. No active `evtTabCargo.xsd` binding in the retained S-1.3 XSD bundle. Golden stub retained under `templates/golden/builders/s1030.golden.xml` for reference only. |
+| S-1040 | Blocked — leiaute | Tabela de funções. No active `evtTabFuncao.xsd` binding in the retained S-1.3 XSD bundle. Golden stub retained under `templates/golden/builders/s1040.golden.xml` for reference only. |
+| S-1060 | Blocked — leiaute | Tabela de ambientes de trabalho. Available golden uses legacy `evtTabAmbiente/v02_05_00`; no current-layout XSD binding available. |
+| S-1295 | Blocked — XSD absent | Totalização para pagamento de débitos trabalhistas. XSD not in S-1.3 bundle. |
+| S-2250 | Blocked — XSD absent | Aviso prévio (notice of termination). `evtAvPrv.xsd` not in S-1.3 bundle. |
+| S-2260 | Blocked — XSD absent | Convocação de trabalhador intermitente. `evtConvocacao.xsd` not in S-1.3 bundle. |
+| S-3500 | Closed — Not applicable | Exclusão de eventos não-periódicos. S-3000 (`evtExclusao`) covers all event exclusions in the S-1.3 layout. |
+| S-5003 | Blocked — XSD absent | FGTS por trabalhador. Return event; `InfoFGTS` / `retConsultFgts` not in S-1.3 bundle. |
 
-### Discovery-Phase Events
-
-Awaiting DTO definition, XSD analysis, and builder scaffolding. Ordered by
-customer impact.
-
-| Event | Purpose | Priority | Backlog item |
-| --- | --- | --- | --- |
-| S-2250 | Aviso prévio (notice of termination) — XSD-blocked in Round 8 E1: `evtAvPrv.xsd` absent from S-1.3 bundle | Blocked | BL-09 |
-| S-2260 | Convocação de trabalhador intermitente — XSD-blocked in Round 8 E2 — evtConvocacao.xsd absent from S-1.3 bundle | Blocked | BL-10 |
-| S-3500 | Exclusão de eventos não-periódicos — Closed — Not applicable (S-3000 covers all event exclusions in S-1.3) | Closed | BL-11 |
-| S-1280 | Informações complementares aos eventos periódicos — Promoted in Round 8 E3 | Closed | BL-12 |
-| S-1295 | Totalização para pagamento de débitos trabalhistas — XSD-blocked in Round 8 E3 — XSD absent from S-1.3 bundle (see `docs/work/round-8/decisions/S-1295-xsd-blocked.md`) | Blocked | BL-13 |
-| S-5003 | Informações de FGTS por trabalhador — XSD-blocked in Round 8 E4 — S-5003 return event not found in S-1.3 bundle | Blocked | BL-14 |
-
-### Out-of-Scope Events
+## Out-of-Scope Events
 
 The following events are present in the 2024+ eSocial layouts but are not
 planned for this service bus in the current product roadmap. They will be

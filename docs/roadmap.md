@@ -4,8 +4,7 @@ Deferred improvements that are acknowledged gaps but require dedicated planning
 effort, external dependencies, or a dedicated release window before implementation.
 Each item references the scorecard dimension that surfaced it.
 
-Near-term backlog items (smaller scope, current release cycle) live in
-[docs/backlog.md](backlog.md).
+Smaller-scope items for the current release cycle are tracked in GitHub Issues.
 
 ---
 
@@ -43,4 +42,4 @@ Near-term backlog items (smaller scope, current release cycle) live in
 | Item | Priority | Notes |
 | --- | --- | --- |
 | Annual third-party penetration test; attach evidence to release bundle | High | Internal threat model and attack tree are in place; external validation is needed before customer-facing production launch. |
-| Certificate rotation automation (Lambda + KMS envelope re-encryption) | Medium | Manual rotation runbook is in `docs/operations.md`; automation deferred to Round 3+. Prerequisite: Secrets Manager rotation Lambda template. |
+| Certificate rotation automation (Lambda + KMS envelope re-encryption) | Medium | Manual rotation runbook is in `docs/operations.md`; automation deferred. Prerequisite: Secrets Manager rotation Lambda template. |

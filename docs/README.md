@@ -1,7 +1,7 @@
 # Documentation Index
 
 This tree documents the standalone eSocial runtime, its SGP integration
-contract, operational evidence, and round-by-round closure work.
+contract, and operational evidence.
 
 | Document | Purpose |
 | --- | --- |
@@ -21,18 +21,9 @@ contract, operational evidence, and round-by-round closure work.
 
 | Bundle | Meaning |
 | --- | --- |
-| [release/1.0.0/](release/1.0.0/) | Round 3 production-slice evidence and blocked artifacts. |
-| [release/1.1.0/](release/1.1.0/) | Round 4 quick-win evidence: coverage gap, property/e2e/perf, governance, SBOM, and DX. |
-
-## Work Rounds
-
-| Round | Scope |
-| --- | --- |
-| [work/round-0/](work/round-0/) | Initial production-grade closure plan. |
-| [work/round-1/](work/round-1/) | Builder promotion and active runtime expansion. |
-| [work/round-2/](work/round-2/) | Owner-authorized real-service readiness planning. |
-| [work/round-3/](work/round-3/) | Local-safe hardening scaffolds. |
-| [work/round-4/](work/round-4/) | Quick wins now being materialized. |
-| [work/round-5/](work/round-5/) | Greenfield-internal follow-up. |
-| [work/round-6/](work/round-6/) | Owner-blocked authorization work. |
-| [work/round-7/](work/round-7/) | Post-1.0 platform expansion scope. |
+| [release/0.1.0/](release/0.1.0/) | Initial production-grade closure evidence. |
+| [release/0.2.0/](release/0.2.0/) | Builder promotion and active runtime expansion. |
+| [release/0.3.0/](release/0.3.0/) | Local-safe hardening scaffolds. |
+| [release/1.0.0/](release/1.0.0/) | Production-slice evidence and blocked artifacts. |
+| [release/1.1.0/](release/1.1.0/) | Coverage, property/e2e/perf, governance, SBOM, and DX evidence. |
+| [release/1.2.0/](release/1.2.0/) | Documentation hardening and onboarding dry-run evidence. |

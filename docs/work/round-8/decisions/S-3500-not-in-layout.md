@@ -1,1 +1,0 @@
-S-3500 was identified as a discovery-phase event during scorecard analysis. The S-1.3 XSD bundle contains no S-3500 binding. S-3000 (evtExclusao) handles all event exclusions in the current layout. BL-11 is closed as not-applicable; no implementation is warranted. If a future eSocial layout introduces S-3500, re-evaluate at that time.

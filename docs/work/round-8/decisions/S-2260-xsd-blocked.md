@@ -1,1 +1,0 @@
-S-2260 was identified as a discovery-phase event. The S-1.3 XSD bundle search returned no binding for evtConvocacao. BL-10 is blocked pending official XSD confirmation from the eSocial layout authority.

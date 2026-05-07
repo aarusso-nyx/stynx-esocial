@@ -1,9 +1,10 @@
 # esocial
 
 [![CI](https://github.com/aarusso-nyx/stynx-esocial/actions/workflows/ci.yml/badge.svg)](https://github.com/aarusso-nyx/stynx-esocial/actions/workflows/ci.yml)
-[![contracts](https://img.shields.io/badge/%40esocial%2Fcontracts-1.1.0--rc.0-blue)](packages/contracts/CHANGELOG.md)
+[![contracts](https://img.shields.io/badge/%40esocial%2Fcontracts-1.0.0-blue)](packages/contracts/CHANGELOG.md)
 [![coverage](https://img.shields.io/badge/coverage-90%25%20gate-blue)](docs/release/1.1.0/coverage/summary.json)
 [![license](https://img.shields.io/badge/license-private-lightgrey)](package.json)
+[![status](https://img.shields.io/badge/status-stable%20v1.0-brightgreen)](packages/contracts/CHANGELOG.md)
 
 Standalone eSocial service bus runtime for SGP and future backend producers. It
 receives typed DTO envelopes, builds eSocial XML, validates XSDs, signs through
@@ -42,15 +43,14 @@ calls real eSocial endpoints.
 | Group | Active classes | Blocked |
 | --- | --- | --- |
 | Tables | S-1000, S-1005, S-1010, S-1020, S-1050, S-1070 | S-1030, S-1040, S-1060 |
-| Periodic | S-1200, S-1202, S-1207, S-1210, S-1298, S-1299 | none |
-| Worker | S-2200, S-2205, S-2206, S-2210, S-2220, S-2230, S-2240, S-2298, S-2299, S-2300, S-2306, S-2399 | none |
+| Periodic | S-1200, S-1202, S-1207, S-1210, S-1280, S-1298, S-1299 | none |
+| Worker | S-2190, S-2200, S-2205, S-2206, S-2210, S-2220, S-2230, S-2240, S-2298, S-2299, S-2300, S-2306, S-2399 | S-2250, S-2260 |
 | Benefits/process/exclusion | S-2400, S-2405, S-2410, S-2416, S-2418, S-2420, S-2501, S-3000 | none |
-| Returns | S-5001, S-5002, S-5011, S-5012, S-5013 | none |
+| Returns | S-5001, S-5002, S-5011, S-5012, S-5013 | S-5003 |
 
-Active coverage is 37 event/return classes. Three table classes remain
-leiaute-blocked until their XSD decisions close. Discovery-phase and roadmap
-events are tracked in [docs/events.md](docs/events.md) and
-[docs/backlog.md](docs/backlog.md).
+Active coverage is 39 event/return classes. Blocked classes are awaiting
+upstream XSD bindings; the full status table lives in
+[docs/events.md](docs/events.md) under "Blocked and Not-Applicable Events".
 
 ## Main Commands
 

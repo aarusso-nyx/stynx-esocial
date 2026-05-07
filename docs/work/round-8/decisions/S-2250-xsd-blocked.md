@@ -1,1 +1,0 @@
-S-2250 was identified during scorecard research as a discovery-phase event. The S-1.3 XSD bundle search returned no binding for evtAvPrv. The standard S-1.3 layout does not define this event code. BL-12 is blocked pending official XSD confirmation.

@@ -78,7 +78,7 @@ function collectCompletenessGaps(options = {}) {
   const fileExists = options.fileExists ?? ((path) => existsSync(path));
   const gaps = [];
   const dispatcher = readText('packages/domain/src/submission/submission-dispatcher.ts');
-  const blockerDoc = readText('docs/work/round-1/leiaute-blockers.md');
+  const blockerDoc = readText('docs/events.md');
   const migrationDoc = readText('docs/sgp-migration.md');
   const consumersDoc = readText('docs/consumers.md');
   const returnTests = readEvidence([
