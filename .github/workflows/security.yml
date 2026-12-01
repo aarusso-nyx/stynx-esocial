@@ -24,7 +24,7 @@ jobs:
       - run: npm run sbom -- --format=cyclonedx --out docs/release/1.1.0/sbom/contracts.cdx.json
       - run: npm run sbom -- --format=spdx --out docs/release/1.1.0/sbom/contracts.spdx.json
       - name: OSV scanner
-        uses: google/osv-scanner-action@9a498708959aeaef5ef730655706c5a1df1edbc2 # v2.3.8
+        uses: google/osv-scanner-action@6e4298ebc4db23e847df9b2e2de2939d6f066c67 # v2.5.1
         with:
           scan-args: '-L package-lock.json'
       - name: Trivy filesystem scan
